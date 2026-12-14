@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>NCYU Lantan Campus Cafeteria • Su Xiang Yuan POS</title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+
+  <!-- Top Mode Switcher -->
+  <header class="top-switcher">
+    <div class="brand-title">
+      <strong>NCYU Lantan Cafeteria • 嘉大蘭潭學餐</strong>
+      <span>English-Primary Bilingual Ordering • 英文為主雙語系統</span>
+    </div>
+    <div class="mode-pills">
+      <button class="mode-btn active" data-action="switch-mode" data-mode="customer">📱 Customer / 點餐</button>
+      <button class="mode-btn" data-action="switch-mode" data-mode="vendor">🏪 Vendor POS / 後台</button>
+    </div>
+  </header>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ================= CUSTOMER VIEW ================= -->
+  <main id="customerView" class="container">
+    <!-- Universal QR & Share Order Number Card -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <span class="badge">Universal QR • No Table Binding / 免綁桌號</span>
+          <div class="sub-caption">
+            Peak Queue Relief (12:00 & 18:00) • Zero-SMS System Alert
+          </div>
+        </div>
+        <div class="seg-control">
+          <button class="seg-btn active" data-action="set-dining" data-val="Dine-In">🍽️ Dine-In / 內用</button>
+          <button class="seg-btn" data-action="set-dining" data-val="Takeout">🥡 Takeout / 外帶</button>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <div class="row-between">
+        <div>
+          <div class="label-muted">Share Order Number / 分享訂單編號</div>
+          <div class="share-code-hero" id="shareCodeDisplay">A83K</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-soft btn-sm" data-action="copy-share-code">📋 Copy / 複製</button>
+          <button class="btn btn-soft btn-sm" data-action="new-share-code">🔄 New / 換一組</button>
+          <button class="btn btn-accent btn-sm" data-action="open-lookup">🔍 Lookup / 查詢</button>
+          <button class="btn btn-soft btn-sm" data-action="open-callboard">📺 Call Board / 叫號</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Order Live Tracker -->
+    <section id="liveTrackerCard" class="card tracker-card hidden">
+      <div class="row-between">
+        <div>
+          <span class="badge badge-info" id="trackerBadge">Preparing / 製作中</span>
+          <h3 class="tracker-title" id="trackerTitle">Order #101 • Shared #A83K</h3>
+          <div class="label-muted" id="trackerMeta">Est. Prep Countdown: 05:00</div>
+        </div>
+        <button class="btn btn-soft btn-sm" data-action="test-chime">🔔 Test Alert / 測試提示音</button>
+      </div>
+      <div id="trackerItems" class="tracker-items"></div>
+    </section>
+
+    <!-- NCYU Lantan Campus Stalls Directory -->
+    <section class="card">
+      <div class="row-between">
+        <div>
+          <strong class="section-title">NCYU Lantan Cafeteria Stalls • 蘭潭校區學餐招牌</strong>
+          <div class="label-muted">Only Su Xiang Yuan is open for online ordering • 僅素香園開放線上點餐</div>
+        </div>
+      </div>
+      <div class="stall-grid" id="stallGrid"></div>
+    </section>
+
+    <!-- Group 6 Proposal Spotlight -->
+    <section class="card proposal-card">
+      <div class="row-between">
+        <span class="badge">✨ Group 6 Proposal • 素香園改良提案</span>
+        <span class="badge warn">Student-Friendly NT$ 105–115</span>
+      </div>
+      <h2 class="proposal-title">Power Soy & Local Veggie Curry Omelet Rice</h2>
+      <div class="proposal-subtitle">高蛋白鮮蔬素肉咖哩蛋包飯 • NT$ 110</div>
+
+      <div id="proposalPhotoWrap" class="dish-photo-box hidden">
+        <img id="proposalPhotoImg" alt="Power Soy & Local Veggie Curry Omelet Rice" />
+      </div>
+
+      <p class="proposal-desc">
+        Upgrades the classic starch-heavy omelet rice with <strong>Braised Non-GMO Soy Protein (28.5g protein)</strong>, locally sourced <strong>Broccoli & Bok Choy</strong>, signature curry sauce, and recyclable eco-packaging.
+      </p>
+
+      <div class="btn-group">
+        <button class="btn btn-primary btn-sm" data-action="quick-add" data-id="0">+ Quick Add NT$ 110 / 快速加入</button>
+        <button class="btn btn-soft btn-sm" data-action="open-dish" data-id="0">🥗 Nutrition & Custom / 營養與客製</button>
+        <button class="btn btn-soft btn-sm" data-action="toggle-compare">📊 Before vs. After / 改良對照</button>
+      </div>
+
+      <div id="comparePanel" class="compare-box hidden">
+        <strong>Before vs. After Upgrade • 改良前後對照（Group 6 田野筆記）</strong>
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-bad">❌ Current Dish / 原版咖哩蛋包飯</div>
+            <div>• Starch-heavy (rice, potato, corn)</div>
+            <div>• Low protein (14.8g) & no greens</div>
+            <div>• Chinese-only menu</div>
+          </div>
+          <div class="compare-col">
+            <div class="compare-good">✅ Proposed Upgrade / 升級版</div>
+            <div>• Braised Soy Protein (28.5g protein)</div>
+            <div>• Local Broccoli & Bok Choy</div>
+            <div>• Bilingual menu + eco paper box</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Su Xiang Yuan Full 35-Item Menu -->
+    <section class="card" id="menuSection">
+      <div class="row-between mb-8">
+        <div>
+          <strong class="section-title-lg">Su Xiang Yuan Menu (35 Items) • 素香園完整菜單</strong>
+          <div class="label-muted">Tap any dish for Ingredients & 8-Nutrient Facts • 點擊餐點查看成分與營養標示</div>
+        </div>
+      </div>
+
+      <input id="menuSearch" class="search-input" type="text" placeholder="Search English or Chinese dish name... / 搜尋餐點名稱..." />
+      <div class="cat-tabs" id="catTabs"></div>
+      <div id="menuList" class="mt-8"></div>
+    </section>
+  </main>
+
+  <!-- Floating Cart Button -->
+  <div id="floatingCart" class="floating-cart hidden" data-action="open-cart">
+    <div>
+      <strong id="floatingCartCount">0 Items • 0 份餐點</strong>
+      <div class="floating-meta" id="floatingCartMeta">Dine-In • Shared #A83K</div>
+    </div>
+    <div class="floating-total" id="floatingCartTotal">NT$ 0 →</div>
+  </div>
+
+  <!-- ================= VENDOR POS VIEW ================= -->
+  <section id="vendorView" class="container hidden">
+    <!-- Vendor Login Box -->
+    <div id="vendorLoginCard" class="card login-card">
+      <span class="badge">Restricted Access • 僅限店家授權</span>
+      <h2 class="login-title">Su Xiang Yuan Vendor POS</h2>
+      <p class="login-desc">
+        Alphanumeric credentials only (A–Z, a–z, 0–9).<br/>
+        Default: <code>SuXiangYuan</code> / <code>12345678</code>
+      </p>
+      <form id="vendorLoginForm">
+        <div class="form-group">
+          <label class="form-label">Account ID / 店家帳號</label>
+          <input id="vendorUser" class="search-input bg-white mt-4" type="text" value="SuXiangYuan" autocomplete="off" />
+        </div>
+        <div class="form-group-lg">
+          <label class="form-label">Password / 登入密碼</label>
+          <input id="vendorPass" class="search-input bg-white mt-4" type="password" value="12345678" />
+        </div>
+        <button type="submit" class="btn btn-primary w-full">🔓 Sign In to Vendor POS / 登入後台</button>
+      </form>
+    </div>
+
+    <!-- Authenticated Vendor Dashboard -->
+    <div id="vendorDashboard" class="hidden">
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <span class="badge">Authenticated: SuXiangYuan</span>
+            <h2 class="login-title">Vendor Kitchen & Photo Backstage</h2>
+            <div class="label-muted">Only vendor accounts can upload or delete dish photos • 僅老闆可修改餐點圖片</div>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-soft btn-sm" data-action="sim-order">⚡ Demo Order / 模擬新單</button>
+            <button class="btn btn-soft btn-sm" data-action="open-callboard">📺 Call Board / 叫號看板</button>
+            <button class="btn btn-danger btn-sm" data-action="vendor-logout">Logout / 登出</button>
+          </div>
+        </div>
+
+        <div class="seg-control mt-12">
+          <button class="seg-btn active" data-action="vendor-tab" data-tab="orders">🧾 Kitchen Orders / 訂單核銷</button>
+          <button class="seg-btn" data-action="vendor-tab" data-tab="photos">📷 Photos / 照片管理 (Vendor Only)</button>
+        </div>
+      </div>
+
+      <div id="vendorOrdersPanel"></div>
+      <div id="vendorPhotosPanel" class="card hidden"></div>
+    </div>
+  </section>
+
+  <!-- ================= DISH DETAIL & NUTRITION MODAL ================= -->
+  <div id="dishModal" class="modal-backdrop hidden" data-backdrop="dishModal">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <span class="badge" id="modalCatBadge">Category</span>
+          <h3 class="modal-title" id="modalDishEn">Dish Name</h3>
+          <div class="modal-subtitle" id="modalDishZh">中文菜名</div>
+        </div>
+        <button class="close-x" data-action="close-modal" data-target="dishModal">×</button>
+      </div>
+
+      <div id="modalPhotoWrap" class="dish-photo-box hidden">
+        <img id="modalPhotoImg" alt="Dish Photo" />
+      </div>
+
+      <div id="baseSelectorWrap" class="mt-12">
+        <div class="form-label mb-6">Staple Base / 主食選擇</div>
+        <div class="btn-group" id="baseOptions"></div>
+      </div>
+
+      <div class="upsize-box">
+        <div>
+          <strong class="upsize-title">Upsize Portion (+NT$ 10) / 加大份量</strong>
+          <div class="upsize-sub">+25% portion & proportional nutrition • 份量與營養同步增加</div>
+        </div>
+        <input id="upsizeCheck" type="checkbox" class="upsize-checkbox" />
+      </div>
+
+      <div class="nutri-panel">
+        <strong class="upsize-title">🥗 Ingredients / 內容物</strong>
+        <div id="modalIngredients" class="ingredients-text"></div>
+      </div>
+
+      <div class="nutri-panel">
+        <div class="row-between">
+          <strong class="upsize-title">📊 8-Nutrient Nutrition Facts / 8 大營養標示</strong>
+          <span class="upsize-sub" id="nutriServingNote">Standard Serving</span>
+        </div>
+        <div class="nutri-grid" id="modalNutriGrid"></div>
+      </div>
+
+      <div class="sheet-footer">
+        <div class="qty-stepper">
+          <button class="qty-btn" data-action="modal-qty-dec">−</button>
+          <strong id="modalQtyVal" class="qty-val">1</strong>
+          <button class="qty-btn" data-action="modal-qty-inc">+</button>
+        </div>
+        <button class="btn btn-primary flex-1" data-action="modal-add-cart" id="modalAddBtn">
+          Add to Cart • NT$ 110 / 加入購物車
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= CART & CHECKOUT MODAL ================= -->
+  <div id="cartModal" class="modal-backdrop hidden" data-backdrop="cartModal">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title">Your Cart • 購物車明細</h3>
+          <div class="label-muted" id="cartHeaderMeta">Dine-In • Shared #A83K</div>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-danger btn-sm" data-action="clear-cart">🗑️ Clear / 清空</button>
+          <button class="close-x" data-action="close-modal" data-target="cartModal">×</button>
+        </div>
+      </div>
+
+      <div class="cart-share-banner">
+        <div class="cart-share-text">
+          <strong>Share Order Number / 分享訂單編號:</strong>
+          <span id="cartShareCode" class="cart-share-code">A83K</span>
+        </div>
+        <button class="btn btn-soft btn-sm" data-action="copy-share-code">📋 Copy</button>
+      </div>
+
+      <div id="cartItemsList" class="mt-8"></div>
+
+      <div class="mt-12">
+        <label class="form-label">Payment Method / 結帳方式</label>
+        <div class="seg-control w-full mt-6">
+          <button class="seg-btn active flex-1" data-action="set-pay" data-val="Line Pay / Mobile">💳 Line Pay / 行動支付</button>
+          <button class="seg-btn flex-1" data-action="set-pay" data-val="Counter Cash">💵 Counter Cash / 櫃檯現金</button>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <div>
+          <div class="label-muted">Total Amount / 總金額</div>
+          <div class="share-code-hero" id="cartModalTotal">NT$ 0</div>
+        </div>
+        <button class="btn btn-primary" data-action="submit-order">✅ Submit Order / 送出訂單</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SHARE ORDER LOOKUP MODAL ================= -->
+  <div id="lookupModal" class="modal-backdrop hidden" data-backdrop="lookupModal">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title">Lookup Shared Order • 查詢分享訂單</h3>
+          <div class="label-muted">Enter 4-character alphanumeric order code • 輸入 4 碼英數編號</div>
+        </div>
+        <button class="close-x" data-action="close-modal" data-target="lookupModal">×</button>
+      </div>
+      <div class="lookup-row">
+        <input id="lookupInput" class="search-input lookup-input" maxlength="4" placeholder="e.g. A83K" />
+        <button class="btn btn-primary" data-action="run-lookup">Search / 查詢</button>
+      </div>
+      <div id="lookupResult" class="lookup-result"></div>
+    </div>
+  </div>
+
+  <!-- ================= PUBLIC CALL BOARD MODAL ================= -->
+  <div id="callboardModal" class="modal-backdrop hidden" data-backdrop="callboardModal">
+    <div class="sheet">
+      <div class="sheet-header">
+        <div>
+          <h3 class="sheet-title">📺 Counter Call Board • 櫃檯公開叫號看板</h3>
+          <div class="label-muted">Su Xiang Yuan • 素香園即時取餐進度</div>
+        </div>
+        <button class="close-x" data-action="close-modal" data-target="callboardModal">×</button>
+      </div>
+      <div id="callboardBody" class="mt-12"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
